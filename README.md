@@ -1,6 +1,6 @@
-# `@heyitzrizki/mcp-kit`
+# `mcp-kit`
 
-[![CI](https://github.com/heyitzrizki/mcp-kit-cli/actions/workflows/ci.yml/badge.svg)](https://github.com/heyitzrizki/mcp-kit-cli/actions/workflows/ci.yml)
+[![CI](https://github.com/trelvalabs/mcp-kit-cli/actions/workflows/ci.yml/badge.svg)](https://github.com/trelvalabs/mcp-kit-cli/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![Node.js >= 20](https://img.shields.io/badge/Node.js-%3E%3D20-059669.svg)](https://nodejs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-Strict-1652F0.svg)](https://www.typescriptlang.org/)
@@ -27,7 +27,7 @@ Most MCP servers start as local prototypes without input limits (`maxLength`, `m
 npx @heyitzrizki/mcp-kit validate ./examples/sample-manifest.json
 
 # Or clone and run locally
-git clone https://github.com/heyitzrizki/mcp-kit-cli.git
+git clone https://github.com/trelvalabs/mcp-kit-cli.git
 cd mcp-kit-cli
 npm install
 npm run build
@@ -73,14 +73,14 @@ Warnings (5):
   - Tool "risky_tool" numeric input "limit" lacks minimum/maximum bounds.
 
 Tip: Ready to add SHA-256 auth, atomic credit metering & Creem/Polar billing?
-     https://heyitzrizki.github.io/
+     https://trelvalabs.github.io/mcp/
 ```
 
 ---
 
 ## Open-Core CLI vs. MCP Monetize Kit (Commercial)
 
-| Capability | `@heyitzrizki/mcp-kit` (MIT Free) | [MCP Monetize Kit](https://heyitzrizki.github.io/) (Commercial) |
+| Capability | `mcp-kit` (MIT Free) | [MCP Monetize Kit](https://trelvalabs.github.io/mcp/) (Commercial) |
 | :--- | :---: | :---: |
 | MCP Schema Readiness & DoS Linter (`validate`) | ✅ | ✅ |
 | Crypto API Key + SHA-256 Generator (`keygen`) | ✅ | ✅ |
@@ -90,7 +90,7 @@ Tip: Ready to add SHA-256 auth, atomic credit metering & Creem/Polar billing?
 | Creem.io & Polar.sh Billing Webhooks (Idempotent) | — | ✅ |
 | White-Label Customer Portal UI (`/portal`) | — | ✅ |
 
-👉 **Ready to turn your MCP server into a paid B2B product in 5 minutes?** Explore **[MCP Monetize Kit](https://heyitzrizki.github.io/)**.
+👉 **Ready to turn your MCP server into a paid B2B product in 5 minutes?** Explore **[MCP Monetize Kit](https://trelvalabs.github.io/mcp/)**.
 
 ---
 
