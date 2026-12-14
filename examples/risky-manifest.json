@@ -1,0 +1,26 @@
+{
+  "serverName": "demo-unbounded-mcp",
+  "version": "0.1.0",
+  "tools": [
+    {
+      "name": "risky_tool",
+      "description": "Searches records without bounds or monetization metadata.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "description": "Target item IDs"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum rows"
+          }
+        }
+      }
+    }
+  ]
+}

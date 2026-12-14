@@ -1,0 +1,48 @@
+{
+  "name": "@heyitzrizki/mcp-kit",
+  "version": "0.1.0",
+  "description": "Open-Core MIT CLI to audit MCP server tool schemas for production readiness, DoS bounds, and monetization hygiene",
+  "license": "MIT",
+  "type": "module",
+  "homepage": "https://heyitzrizki.github.io/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/heyitzrizki/mcp-kit-cli.git"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "cli",
+    "validator",
+    "security",
+    "ai-agents"
+  ],
+  "bin": {
+    "mcp-kit": "./dist/index.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "cli": "tsx src/index.ts"
+  },
+  "dependencies": {
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2",
+    "vitest": "^3.1.1"
+  }
+}

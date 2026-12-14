@@ -1,0 +1,28 @@
+{
+  "serverName": "mcp-monetize-kit-server",
+  "version": "0.1.0",
+  "tools": [
+    {
+      "name": "analyze_text_metrics",
+      "description": "Computes word count, reading time, and top keywords for input text.",
+      "creditsCost": 1,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "maxLength": 20000,
+            "description": "Input text to analyze"
+          },
+          "topKeywords": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "description": "Number of keywords to return"
+          }
+        },
+        "required": ["text"]
+      }
+    }
+  ]
+}
