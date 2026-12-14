@@ -1,36 +1,57 @@
-# `@heyitzrizki/mcp-kit` (Open-Core MIT CLI)
+# `@heyitzrizki/mcp-kit`
+
+[![CI](https://github.com/heyitzrizki/mcp-kit-cli/actions/workflows/ci.yml/badge.svg)](https://github.com/heyitzrizki/mcp-kit-cli/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
+[![Node.js >= 20](https://img.shields.io/badge/Node.js-%3E%3D20-059669.svg)](https://nodejs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-Strict-1652F0.svg)](https://www.typescriptlang.org/)
 
 > **Audit your Model Context Protocol (MCP) tool schemas for production readiness, DoS input bounds, and monetization hygiene in seconds.**
 
-Most MCP servers start as local scripts without input bounds (`maxLength`, `maxItems`, `minimum`/`maximum`), clear LLM descriptions, or per-call credit pricing metadata. `mcp-kit` catches those issues before you expose your server to public AI agents.
+Most MCP servers start as local prototypes without input limits (`maxLength`, `maxItems`, `minimum`/`maximum`), clear LLM parameter descriptions, or per-call credit pricing metadata. `mcp-kit` catches those risks before you expose your server to public AI agents.
+
+---
+
+## Why Use `mcp-kit`?
+
+1. **Prevent Prompt/Payload DoS:** Catches unbounded `string`, `array`, and numeric inputs that allow runaway tokens or memory exhaustion.
+2. **Improve Agent Tool Selection:** Verifies every tool and input property has clear, LLM-friendly descriptions.
+3. **CI/CD PR Gate Ready:** Outputs human-readable scores (`0–100`) or machine-readable `--json` for automated pull-request checks.
+4. **Zero-Store Key Generation:** Generates cryptographically random API keys paired with `SHA-256` hashes so raw keys never touch your database.
 
 ---
 
 ## Quickstart
 
 ```bash
-# Run directly with npx (once published to npm)
+# Run directly via npx (once published to npm)
 npx @heyitzrizki/mcp-kit validate ./examples/sample-manifest.json
 
-# Or run from source
+# Or clone and run locally
+git clone https://github.com/heyitzrizki/mcp-kit-cli.git
+cd mcp-kit-cli
 npm install
 npm run build
+
+# Score a production-ready manifest (100 / 100)
+npm run cli -- validate ./examples/sample-manifest.json
+
+# Audit an unbounded manifest (flags 5 warnings)
 npm run cli -- validate ./examples/risky-manifest.json
+
+# Generate a high-entropy API key + SHA-256 hash
+npm run cli -- keygen --prefix mcp_live_
 ```
 
-### Commands
+---
 
-1. **`validate <manifest.json> [--json]`**
-   Checks your MCP tool manifest (`serverName`, `version`, `tools[]`) and scores production readiness out of `100`:
-   - **Schema structure & naming:** Valid tool names (`[a-z0-9_]`) and clear descriptions (`>=10` chars) for reliable LLM tool selection.
-   - **DoS & resource-exhaustion guards:** Flags unbounded `string` inputs missing `maxLength`, unbounded `array` inputs missing `maxItems`, and unbounded `number`/`integer` inputs missing `minimum` or `maximum`.
-   - **LLM clarity:** Flags tool input properties missing `description`.
-   - **Monetization hygiene:** Checks whether `creditsCost` is defined per tool.
+## Drop Into GitHub Actions (5 Lines)
 
-   Pass `--json` for CI/CD pipeline consumption.
+Block pull requests that introduce malformed MCP tool schemas:
 
-2. **`keygen [--prefix <p>]`**
-   Generates a high-entropy API key (`24` random bytes, `base64url`) along with its `SHA-256` hex digest so you never store raw secrets in your database.
+```yaml
+- name: Audit MCP Tool Schemas
+  run: npx @heyitzrizki/mcp-kit validate ./mcp-manifest.json --json
+```
 
 ---
 
@@ -39,16 +60,17 @@ npm run cli -- validate ./examples/risky-manifest.json
 ```text
 MCP Production Readiness Report
 --------------------------------
-Server   : demo-mcp (v0.1.0)
+Server   : demo-unbounded-mcp (v0.1.0)
 Tools    : 1
 Status   : PASS
 Score    : 79 / 100
 
-Warnings (4):
+Warnings (5):
   - Tool "risky_tool" has no creditsCost defined (defaults to free).
   - Tool "risky_tool" input "query" lacks a description for LLM clarity.
   - Tool "risky_tool" string input "query" lacks maxLength bound (DoS risk).
   - Tool "risky_tool" array input "items" lacks maxItems bound (DoS risk).
+  - Tool "risky_tool" numeric input "limit" lacks minimum/maximum bounds.
 
 Tip: Ready to add SHA-256 auth, atomic credit metering & Creem/Polar billing?
      https://heyitzrizki.github.io/
@@ -56,11 +78,19 @@ Tip: Ready to add SHA-256 auth, atomic credit metering & Creem/Polar billing?
 
 ---
 
-## Ready to Monetize Your MCP Server?
+## Open-Core CLI vs. MCP Monetize Kit (Commercial)
 
-If you want to turn your validated MCP server into a paid B2B product without spending 2–3 months building auth, sliding-window rate limits, atomic SQLite credit metering, audit logs, and Creem.io / Polar.sh billing webhooks from scratch:
+| Capability | `@heyitzrizki/mcp-kit` (MIT Free) | [MCP Monetize Kit](https://heyitzrizki.github.io/) (Commercial) |
+| :--- | :---: | :---: |
+| MCP Schema Readiness & DoS Linter (`validate`) | ✅ | ✅ |
+| Crypto API Key + SHA-256 Generator (`keygen`) | ✅ | ✅ |
+| Streamable HTTP Multi-Tenant MCP Server | — | ✅ |
+| Atomic Credit Metering + Auto-Refund on Error | — | ✅ |
+| Sliding-Window Rate Limiter & Audit Logs | — | ✅ |
+| Creem.io & Polar.sh Billing Webhooks (Idempotent) | — | ✅ |
+| White-Label Customer Portal UI (`/portal`) | — | ✅ |
 
-👉 **Check out [MCP Monetize Kit](https://heyitzrizki.github.io/)** — production-ready TypeScript monorepo kit (Indie / Team / Agency White-Label).
+👉 **Ready to turn your MCP server into a paid B2B product in 5 minutes?** Explore **[MCP Monetize Kit](https://heyitzrizki.github.io/)**.
 
 ---
 
